@@ -1,0 +1,18 @@
+line-length = 100
+target-version = "py311"
+src = ["cli/src", "cli/tests", "tools"]
+
+[lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[lint.flake8-bugbear]
+# Typer declares options as argument defaults.
+extend-immutable-calls = ["typer.Option", "typer.Argument"]
+
+[lint.isort]
+known-first-party = ["infraviz"]
+
+[lint.per-file-ignores]
+# ctx.call(...) runs its lambda synchronously inside the loop iteration, so late binding of the
+# loop variable cannot happen.
+"cli/src/infraviz/collectors/*.py" = ["B023"]

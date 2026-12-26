@@ -1,0 +1,226 @@
+{
+  "allowed_parents": {
+    "account": [
+      ""
+    ],
+    "aws_managed_network": [
+      "region"
+    ],
+    "az": [
+      "vpc"
+    ],
+    "ec2_instance": [
+      "subnet"
+    ],
+    "ecs_cluster": [
+      "region"
+    ],
+    "ecs_service": [
+      "region",
+      "vpc"
+    ],
+    "egress_only_internet_gateway": [
+      "vpc"
+    ],
+    "eni": [
+      "subnet"
+    ],
+    "external_target": [
+      "vpc"
+    ],
+    "internet": [
+      "account"
+    ],
+    "internet_gateway": [
+      "vpc"
+    ],
+    "lambda_function": [
+      "aws_managed_network",
+      "vpc"
+    ],
+    "load_balancer": [
+      "vpc"
+    ],
+    "nat_gateway": [
+      "subnet"
+    ],
+    "network_acl": [
+      "vpc"
+    ],
+    "rds_instance": [
+      "az",
+      "subnet",
+      "vpc"
+    ],
+    "region": [
+      "account"
+    ],
+    "route_table": [
+      "vpc"
+    ],
+    "s3_bucket": [
+      "account",
+      "aws_managed_network"
+    ],
+    "security_group": [
+      "vpc"
+    ],
+    "subnet": [
+      "az"
+    ],
+    "target_group": [
+      "region",
+      "vpc"
+    ],
+    "vpc": [
+      "region"
+    ],
+    "vpc_endpoint": [
+      "vpc"
+    ]
+  },
+  "relationship_rules": {
+    "configured_in_subnet": {
+      "category": "network_attachment",
+      "source_types": [
+        "ecs_service",
+        "lambda_function"
+      ],
+      "target_types": [
+        "subnet"
+      ]
+    },
+    "db_subnet_group_member": {
+      "category": "network_attachment",
+      "source_types": [
+        "rds_instance"
+      ],
+      "target_types": [
+        "subnet"
+      ]
+    },
+    "endpoint_in_subnet": {
+      "category": "network_attachment",
+      "source_types": [
+        "vpc_endpoint"
+      ],
+      "target_types": [
+        "subnet"
+      ]
+    },
+    "eni_attached_to": {
+      "category": "network_attachment",
+      "source_types": [
+        "eni"
+      ],
+      "target_types": [
+        "ec2_instance"
+      ]
+    },
+    "eni_in_subnet": {
+      "category": "network_attachment",
+      "source_types": [
+        "eni"
+      ],
+      "target_types": [
+        "subnet"
+      ]
+    },
+    "gateway_attached_to_vpc": {
+      "category": "network_attachment",
+      "source_types": [
+        "egress_only_internet_gateway",
+        "internet_gateway"
+      ],
+      "target_types": [
+        "vpc"
+      ]
+    },
+    "lb_in_subnet": {
+      "category": "network_attachment",
+      "source_types": [
+        "load_balancer"
+      ],
+      "target_types": [
+        "subnet"
+      ]
+    },
+    "listener_forwards": {
+      "category": "traffic",
+      "source_types": [
+        "load_balancer"
+      ],
+      "target_types": [
+        "target_group"
+      ]
+    },
+    "route": {
+      "category": "traffic",
+      "source_types": [
+        "route_table"
+      ],
+      "target_types": [
+        "ec2_instance",
+        "egress_only_internet_gateway",
+        "eni",
+        "external_target",
+        "internet_gateway",
+        "nat_gateway",
+        "vpc_endpoint"
+      ]
+    },
+    "service_registers": {
+      "category": "traffic",
+      "source_types": [
+        "ecs_service"
+      ],
+      "target_types": [
+        "target_group"
+      ]
+    },
+    "subnet_network_acl": {
+      "category": "network_attachment",
+      "source_types": [
+        "subnet"
+      ],
+      "target_types": [
+        "network_acl"
+      ]
+    },
+    "subnet_route_table": {
+      "category": "network_attachment",
+      "source_types": [
+        "subnet"
+      ],
+      "target_types": [
+        "route_table"
+      ]
+    },
+    "targets": {
+      "category": "traffic",
+      "source_types": [
+        "target_group"
+      ],
+      "target_types": [
+        "ec2_instance",
+        "eni",
+        "external_target",
+        "lambda_function",
+        "load_balancer"
+      ]
+    },
+    "uses_security_group": {
+      "category": "network_attachment",
+      "source_types": [
+        "ecs_service",
+        "eni",
+        "lambda_function",
+        "load_balancer",
+        "rds_instance"
+      ],
+      "target_types": [
+        "security_group"
+      ]
+    }
+  }
+}

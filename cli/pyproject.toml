@@ -1,0 +1,76 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "infraviz"
+version = "0.1.0"
+description = "Read-only AWS infrastructure collector, analyzer and visualizer"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "iamtaekjun" }]
+keywords = ["aws", "vpc", "network", "security", "diagram", "visualization", "reachability"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: System Administrators",
+  "Intended Audience :: Information Technology",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Security",
+  "Topic :: System :: Networking",
+  "Topic :: System :: Systems Administration",
+]
+dependencies = [
+  "boto3>=1.35",
+  "pydantic>=2.9",
+  "typer>=0.12",
+]
+
+[project.optional-dependencies]
+# Credentials from `aws login` need the AWS CRT; boto3 pins the matching botocore version.
+login = ["botocore[crt]"]
+dev = [
+  "pytest>=8",
+  "hypothesis>=6.100",
+  "moto[ec2,elbv2,rds,ecs,awslambda,s3,s3control,sts]>=5",
+  "ruff>=0.6",
+  "mypy>=1.11",
+  "boto3-stubs[ec2,elbv2,rds,ecs,lambda,s3,s3control,sts]>=1.35",
+]
+
+[project.urls]
+Homepage = "https://github.com/iamtaekjun/infraviz"
+Documentation = "https://github.com/iamtaekjun/infraviz#readme"
+Issues = "https://github.com/iamtaekjun/infraviz/issues"
+Changelog = "https://github.com/iamtaekjun/infraviz/blob/main/CHANGELOG.md"
+
+[project.scripts]
+infraviz = "infraviz.main:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/infraviz"]
+# The viewer build is copied in by `make package`; it is gitignored, so force-include it.
+artifacts = ["src/infraviz/_viewer/**"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"../LICENSE" = "infraviz/LICENSE"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests", "../tools"]
+markers = [
+  "aws_sandbox: real AWS calls; runs only with INFRAVIZ_SANDBOX=1",
+]
+addopts = "-m 'not aws_sandbox'"
+
+[tool.mypy]
+python_version = "3.11"
+warn_unused_configs = true
+
+[[tool.mypy.overrides]]
+module = ["infraviz.schema.*", "infraviz.normalize.*", "infraviz.analyze.*"]
+strict = true

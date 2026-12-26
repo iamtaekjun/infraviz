@@ -1,0 +1,5 @@
+src/types/snapshot.ts
+src/types/diff.ts
+dist
+test-results
+playwright-report

@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+viewer/dist/
+cli/src/infraviz/_viewer/
+cli/tests/fixtures/recorded/
+snapshot-*.json
+*.salt
+.DS_Store
+
+# Real scan output must never be committed (see tools/check_no_real_data.py).
+dump/
+raw-dump*/
+*.snapshot.json
+snapshots/
+/dist/

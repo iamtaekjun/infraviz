@@ -1,0 +1,348 @@
+{
+  "diff_version": "1.0",
+  "old": {
+    "account_id": "123456789012",
+    "generated_at": "2026-11-18T09:00:00Z",
+    "schema_version": "2.0",
+    "redaction_level": "none",
+    "salt_fingerprint": null,
+    "node_count": 15,
+    "relationship_count": 10
+  },
+  "new": {
+    "account_id": "123456789012",
+    "generated_at": "2026-11-18T09:00:00Z",
+    "schema_version": "2.0",
+    "redaction_level": "none",
+    "salt_fingerprint": null,
+    "node_count": 15,
+    "relationship_count": 10
+  },
+  "changes": [
+    {
+      "id": "change:1a58d64cff116078",
+      "classification": "exposure_change",
+      "subject": "finding:5470667f8b635db3",
+      "node_type": null,
+      "summary": "NET-004 new: Security group sg-web allows ports 22 from anywhere",
+      "before": null,
+      "after": {
+        "id": "finding:5470667f8b635db3",
+        "rule_id": "NET-004",
+        "rule_version": 1,
+        "category": "configuration_risk",
+        "exposure_type": "none",
+        "severity": "info",
+        "confidence": "high",
+        "resource_ids": [
+          "arn:aws:ec2:ap-northeast-2:123456789012:security-group/sg-web"
+        ],
+        "path_id": null,
+        "title": "Security group sg-web allows ports 22 from anywhere",
+        "description": "Not attached to anything.",
+        "decision": {
+          "basis": "single_setting",
+          "decisive_hops": [],
+          "unknown_hops": [],
+          "failed_hops": [],
+          "confidence_rules_applied": []
+        },
+        "evidence": [
+          {
+            "type": "api_field",
+            "operation": "ec2:DescribeSecurityGroups",
+            "field_path": "SecurityGroups[].IpPermissions[]",
+            "region": "ap-northeast-2",
+            "collected_at": null,
+            "rule_id": null,
+            "premises": []
+          }
+        ],
+        "missing_data": [],
+        "limitations": []
+      },
+      "impact": [
+        "arn:aws:ec2:ap-northeast-2:123456789012:security-group/sg-web"
+      ],
+      "volatile": false
+    },
+    {
+      "id": "change:a14fc47695798ca1",
+      "classification": "exposure_change",
+      "subject": "finding:c1b872f6357c58cd",
+      "node_type": null,
+      "summary": "NET-001 resolved: Instance web reachable from the internet on TCP 22 (IPv4)",
+      "before": {
+        "id": "finding:c1b872f6357c58cd",
+        "rule_id": "NET-001",
+        "rule_version": 1,
+        "category": "configuration_exposure",
+        "exposure_type": "network_reachability",
+        "severity": "high",
+        "confidence": "medium",
+        "resource_ids": [
+          "arn:aws:ec2:ap-northeast-2:123456789012:instance/i-web",
+          "arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web"
+        ],
+        "path_id": "path:internet_inbound:32611934691ebae0",
+        "title": "Instance web reachable from the internet on TCP 22 (IPv4)",
+        "description": "",
+        "decision": {
+          "basis": "all_hops_pass",
+          "decisive_hops": [
+            "public_address",
+            "route_to_internet",
+            "nacl_inbound",
+            "nacl_return",
+            "security_group"
+          ],
+          "unknown_hops": [],
+          "failed_hops": [],
+          "confidence_rules_applied": [
+            "CONF-DERIVED-EVIDENCE",
+            "CONF-UNVERIFIED"
+          ]
+        },
+        "evidence": [
+          {
+            "type": "api_field",
+            "operation": "ec2:DescribeNetworkInterfaces",
+            "field_path": "NetworkInterfaces[].Association.PublicIp",
+            "region": "ap-northeast-2",
+            "collected_at": null,
+            "rule_id": null,
+            "premises": []
+          },
+          {
+            "type": "derivation",
+            "operation": null,
+            "field_path": null,
+            "region": "ap-northeast-2",
+            "collected_at": null,
+            "rule_id": "DERIVE-MAIN-RT",
+            "premises": [
+              {
+                "ref_type": "node_property",
+                "id": "arn:aws:ec2:ap-northeast-2:123456789012:route-table/rtb-main",
+                "field": "properties.is_main"
+              }
+            ]
+          },
+          {
+            "type": "api_field",
+            "operation": "ec2:DescribeRouteTables",
+            "field_path": "RouteTables[].Routes[]",
+            "region": "ap-northeast-2",
+            "collected_at": null,
+            "rule_id": null,
+            "premises": []
+          },
+          {
+            "type": "api_field",
+            "operation": "ec2:DescribeNetworkAcls",
+            "field_path": "NetworkAcls[].Associations[].SubnetId",
+            "region": "ap-northeast-2",
+            "collected_at": "2026-11-18T09:00:00Z",
+            "rule_id": null,
+            "premises": []
+          },
+          {
+            "type": "api_field",
+            "operation": "ec2:DescribeNetworkAcls",
+            "field_path": "NetworkAcls[].Entries[]",
+            "region": "ap-northeast-2",
+            "collected_at": null,
+            "rule_id": null,
+            "premises": []
+          },
+          {
+            "type": "api_field",
+            "operation": "ec2:DescribeNetworkAcls",
+            "field_path": "NetworkAcls[].Associations[].SubnetId",
+            "region": "ap-northeast-2",
+            "collected_at": "2026-11-18T09:00:00Z",
+            "rule_id": null,
+            "premises": []
+          },
+          {
+            "type": "api_field",
+            "operation": "ec2:DescribeNetworkAcls",
+            "field_path": "NetworkAcls[].Entries[]",
+            "region": "ap-northeast-2",
+            "collected_at": null,
+            "rule_id": null,
+            "premises": []
+          },
+          {
+            "type": "api_field",
+            "operation": "ec2:DescribeSecurityGroups",
+            "field_path": "SecurityGroups[].IpPermissions[]",
+            "region": "ap-northeast-2",
+            "collected_at": null,
+            "rule_id": null,
+            "premises": []
+          }
+        ],
+        "missing_data": [],
+        "limitations": [
+          "Configuration-based result: OS firewalls, listening processes and application authentication are not checked."
+        ]
+      },
+      "after": null,
+      "impact": [
+        "arn:aws:ec2:ap-northeast-2:123456789012:instance/i-web",
+        "arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web"
+      ],
+      "volatile": false
+    },
+    {
+      "id": "change:a6bb31f100c8473b",
+      "classification": "exposure_change",
+      "subject": "finding:dd1213970d1f4b8e",
+      "node_type": null,
+      "summary": "NET-004 resolved: Security group sg-web allows ports 22 from anywhere",
+      "before": {
+        "id": "finding:dd1213970d1f4b8e",
+        "rule_id": "NET-004",
+        "rule_version": 1,
+        "category": "configuration_risk",
+        "exposure_type": "none",
+        "severity": "high",
+        "confidence": "high",
+        "resource_ids": [
+          "arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web",
+          "arn:aws:ec2:ap-northeast-2:123456789012:security-group/sg-web"
+        ],
+        "path_id": null,
+        "title": "Security group sg-web allows ports 22 from anywhere",
+        "description": "Attached to a network interface with a public address.",
+        "decision": {
+          "basis": "single_setting",
+          "decisive_hops": [],
+          "unknown_hops": [],
+          "failed_hops": [],
+          "confidence_rules_applied": []
+        },
+        "evidence": [
+          {
+            "type": "api_field",
+            "operation": "ec2:DescribeSecurityGroups",
+            "field_path": "SecurityGroups[].IpPermissions[]",
+            "region": "ap-northeast-2",
+            "collected_at": null,
+            "rule_id": null,
+            "premises": []
+          }
+        ],
+        "missing_data": [],
+        "limitations": []
+      },
+      "after": null,
+      "impact": [
+        "arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web",
+        "arn:aws:ec2:ap-northeast-2:123456789012:security-group/sg-web"
+      ],
+      "volatile": false
+    },
+    {
+      "id": "change:021a692ac0f2548a",
+      "classification": "exposure_change",
+      "subject": "path:internet_inbound:32611934691ebae0",
+      "node_type": null,
+      "summary": "path to web (TCP 22): reachable_by_config -> none",
+      "before": "reachable_by_config",
+      "after": "none",
+      "impact": [
+        "arn:aws:ec2:ap-northeast-2:123456789012:instance/i-web"
+      ],
+      "volatile": false
+    },
+    {
+      "id": "change:f8ade14187319dcc",
+      "classification": "attachment_changed",
+      "subject": "rel:network_attachment:uses_security_group:arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web:arn:aws:ec2:ap-northeast-2:123456789012:security-group/sg-other",
+      "node_type": null,
+      "summary": "uses security group eni-web -> sg-other added",
+      "before": null,
+      "after": {
+        "id": "rel:network_attachment:uses_security_group:arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web:arn:aws:ec2:ap-northeast-2:123456789012:security-group/sg-other",
+        "category": "network_attachment",
+        "kind": "uses_security_group",
+        "source": "arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web",
+        "target": "arn:aws:ec2:ap-northeast-2:123456789012:security-group/sg-other",
+        "certainty": "confirmed",
+        "evidence": [
+          {
+            "type": "api_field",
+            "operation": "ec2:DescribeNetworkInterfaces",
+            "field_path": "NetworkInterfaces[].Groups[].GroupId",
+            "region": "ap-northeast-2",
+            "collected_at": "2026-11-18T09:00:00Z",
+            "rule_id": null,
+            "premises": []
+          }
+        ],
+        "properties": {}
+      },
+      "impact": [
+        "arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web",
+        "arn:aws:ec2:ap-northeast-2:123456789012:security-group/sg-other"
+      ],
+      "volatile": false
+    },
+    {
+      "id": "change:47a4bca539181674",
+      "classification": "attachment_changed",
+      "subject": "rel:network_attachment:uses_security_group:arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web:arn:aws:ec2:ap-northeast-2:123456789012:security-group/sg-web",
+      "node_type": null,
+      "summary": "uses security group eni-web -> sg-web removed",
+      "before": {
+        "id": "rel:network_attachment:uses_security_group:arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web:arn:aws:ec2:ap-northeast-2:123456789012:security-group/sg-web",
+        "category": "network_attachment",
+        "kind": "uses_security_group",
+        "source": "arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web",
+        "target": "arn:aws:ec2:ap-northeast-2:123456789012:security-group/sg-web",
+        "certainty": "confirmed",
+        "evidence": [
+          {
+            "type": "api_field",
+            "operation": "ec2:DescribeNetworkInterfaces",
+            "field_path": "NetworkInterfaces[].Groups[].GroupId",
+            "region": "ap-northeast-2",
+            "collected_at": "2026-11-18T09:00:00Z",
+            "rule_id": null,
+            "premises": []
+          }
+        ],
+        "properties": {}
+      },
+      "after": null,
+      "impact": [
+        "arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web",
+        "arn:aws:ec2:ap-northeast-2:123456789012:security-group/sg-web"
+      ],
+      "volatile": false
+    },
+    {
+      "id": "change:deae48c24139c3d6",
+      "classification": "property_changed",
+      "subject": "arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web",
+      "node_type": "eni",
+      "summary": "eni-web: security_group_ids changed",
+      "before": {
+        "security_group_ids": [
+          "sg-web"
+        ]
+      },
+      "after": {
+        "security_group_ids": [
+          "sg-other"
+        ]
+      },
+      "impact": [],
+      "volatile": false
+    }
+  ],
+  "volatile_changes": [],
+  "replacement_candidates": []
+}

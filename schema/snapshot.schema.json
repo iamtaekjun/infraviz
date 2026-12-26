@@ -1,0 +1,4865 @@
+{
+  "$defs": {
+    "AccountNode": {
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "console_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "containment": {
+          "$ref": "#/$defs/Containment"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "out_of_scope": {
+          "default": false,
+          "type": "boolean"
+        },
+        "properties": {
+          "$ref": "#/$defs/AccountProps"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_operations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "type": {
+          "const": "account",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "account_id",
+        "region",
+        "containment",
+        "type",
+        "properties"
+      ],
+      "title": "AccountNode",
+      "type": "object"
+    },
+    "AccountProps": {
+      "properties": {
+        "bpa_account": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BpaFlags"
+            },
+            {
+              "const": "not_collected",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "not_collected"
+        }
+      },
+      "title": "AccountProps",
+      "type": "object"
+    },
+    "AclGrant": {
+      "properties": {
+        "grantee": {
+          "enum": [
+            "AllUsers",
+            "AuthenticatedUsers"
+          ],
+          "type": "string"
+        },
+        "permission": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "grantee",
+        "permission"
+      ],
+      "title": "AclGrant",
+      "type": "object"
+    },
+    "AnalysisCoverage": {
+      "properties": {
+        "detail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "reason_code": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CoverageReason"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rule_id": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/CoverageStatus"
+        }
+      },
+      "required": [
+        "rule_id",
+        "region",
+        "status"
+      ],
+      "title": "AnalysisCoverage",
+      "type": "object"
+    },
+    "AuthenticateConfig": {
+      "properties": {
+        "on_unauthenticated_request": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "on_unauthenticated_request",
+        "scope"
+      ],
+      "title": "AuthenticateConfig",
+      "type": "object"
+    },
+    "AwsManagedNetworkNode": {
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "console_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "containment": {
+          "$ref": "#/$defs/Containment"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "out_of_scope": {
+          "default": false,
+          "type": "boolean"
+        },
+        "properties": {
+          "$ref": "#/$defs/EmptyProps"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_operations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "type": {
+          "const": "aws_managed_network",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "account_id",
+        "region",
+        "containment",
+        "type",
+        "properties"
+      ],
+      "title": "AwsManagedNetworkNode",
+      "type": "object"
+    },
+    "AzMapping": {
+      "properties": {
+        "az": {
+          "type": "string"
+        },
+        "eip_allocation_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "ipv6_addresses": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "private_ipv4s": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "subnet_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "az",
+        "subnet_id"
+      ],
+      "title": "AzMapping",
+      "type": "object"
+    },
+    "AzNode": {
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "console_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "containment": {
+          "$ref": "#/$defs/Containment"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "out_of_scope": {
+          "default": false,
+          "type": "boolean"
+        },
+        "properties": {
+          "$ref": "#/$defs/AzProps"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_operations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "type": {
+          "const": "az",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "account_id",
+        "region",
+        "containment",
+        "type",
+        "properties"
+      ],
+      "title": "AzNode",
+      "type": "object"
+    },
+    "AzProps": {
+      "properties": {
+        "az": {
+          "type": "string"
+        },
+        "vpc_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "az",
+        "vpc_id"
+      ],
+      "title": "AzProps",
+      "type": "object"
+    },
+    "BpaFlags": {
+      "properties": {
+        "block_public_acls": {
+          "type": "boolean"
+        },
+        "block_public_policy": {
+          "type": "boolean"
+        },
+        "ignore_public_acls": {
+          "type": "boolean"
+        },
+        "restrict_public_buckets": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "block_public_acls",
+        "ignore_public_acls",
+        "block_public_policy",
+        "restrict_public_buckets"
+      ],
+      "title": "BpaFlags",
+      "type": "object"
+    },
+    "CapacityProviderItem": {
+      "properties": {
+        "base": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "capacity_provider": {
+          "type": "string"
+        },
+        "weight": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "capacity_provider"
+      ],
+      "title": "CapacityProviderItem",
+      "type": "object"
+    },
+    "Category": {
+      "enum": [
+        "configuration_risk",
+        "potential_exposure",
+        "configuration_exposure"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "Certainty": {
+      "enum": [
+        "confirmed",
+        "derived"
+      ],
+      "title": "Certainty",
+      "type": "string"
+    },
+    "Collection": {
+      "properties": {
+        "operations": {
+          "items": {
+            "$ref": "#/$defs/CollectionOperation"
+          },
+          "type": "array"
+        },
+        "summary": {
+          "items": {
+            "$ref": "#/$defs/CollectionSummary"
+          },
+          "type": "array"
+        }
+      },
+      "title": "Collection",
+      "type": "object"
+    },
+    "CollectionOperation": {
+      "properties": {
+        "detail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "duration_ms": {
+          "default": 0,
+          "type": "integer"
+        },
+        "error_class": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ErrorClass"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "error_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "items": {
+          "default": 0,
+          "type": "integer"
+        },
+        "operation": {
+          "type": "string"
+        },
+        "pages": {
+          "default": 0,
+          "type": "integer"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "required_iam_action": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "service": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/CollectionStatus"
+        }
+      },
+      "required": [
+        "service",
+        "region",
+        "operation",
+        "status"
+      ],
+      "title": "CollectionOperation",
+      "type": "object"
+    },
+    "CollectionStatus": {
+      "enum": [
+        "success",
+        "partial",
+        "failed",
+        "skipped",
+        "not_applicable"
+      ],
+      "title": "CollectionStatus",
+      "type": "string"
+    },
+    "CollectionSummary": {
+      "properties": {
+        "affected_node_types": {
+          "items": {
+            "$ref": "#/$defs/NodeType"
+          },
+          "type": "array"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "service": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/CollectionStatus"
+        }
+      },
+      "required": [
+        "service",
+        "region",
+        "status"
+      ],
+      "title": "CollectionSummary",
+      "type": "object"
+    },
+    "Confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "Containment": {
+      "properties": {
+        "certainty": {
+          "$ref": "#/$defs/Certainty"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "type": "array"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "parent",
+        "certainty"
+      ],
+      "title": "Containment",
+      "type": "object"
+    },
+    "CoverageReason": {
+      "enum": [
+        "required_operation_failed",
+        "required_operation_partial",
+        "unsupported_protocol",
+        "path_limit",
+        "unsupported_resource",
+        "fixed_scope"
+      ],
+      "title": "CoverageReason",
+      "type": "string"
+    },
+    "CoverageStatus": {
+      "enum": [
+        "evaluated",
+        "partially_evaluated",
+        "not_evaluated"
+      ],
+      "title": "CoverageStatus",
+      "type": "string"
+    },
+    "Decision": {
+      "properties": {
+        "basis": {
+          "$ref": "#/$defs/DecisionBasis"
+        },
+        "confidence_rules_applied": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "decisive_hops": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "failed_hops": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "unknown_hops": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "basis"
+      ],
+      "title": "Decision",
+      "type": "object"
+    },
+    "DecisionBasis": {
+      "enum": [
+        "all_hops_pass",
+        "hop_failed",
+        "unknown_hops",
+        "policy_status_public",
+        "acl_public_grant",
+        "single_setting",
+        "partial_segments"
+      ],
+      "title": "DecisionBasis",
+      "type": "string"
+    },
+    "DefaultRoute": {
+      "properties": {
+        "state": {
+          "type": "string"
+        },
+        "target_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "target_type": {
+          "$ref": "#/$defs/RouteTargetType"
+        }
+      },
+      "required": [
+        "target_type",
+        "target_id",
+        "state"
+      ],
+      "title": "DefaultRoute",
+      "type": "object"
+    },
+    "DefaultViewScope": {
+      "properties": {
+        "tags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "vpc_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "title": "DefaultViewScope",
+      "type": "object"
+    },
+    "Ec2InstanceNode": {
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "console_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "containment": {
+          "$ref": "#/$defs/Containment"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "out_of_scope": {
+          "default": false,
+          "type": "boolean"
+        },
+        "properties": {
+          "$ref": "#/$defs/Ec2InstanceProps"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_operations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "type": {
+          "const": "ec2_instance",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "account_id",
+        "region",
+        "containment",
+        "type",
+        "properties"
+      ],
+      "title": "Ec2InstanceNode",
+      "type": "object"
+    },
+    "Ec2InstanceProps": {
+      "properties": {
+        "eni_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "iam_instance_profile_arn": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "instance_type": {
+          "type": "string"
+        },
+        "primary_eni_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "instance_type",
+        "state",
+        "primary_eni_id",
+        "iam_instance_profile_arn"
+      ],
+      "title": "Ec2InstanceProps",
+      "type": "object"
+    },
+    "EcsClusterNode": {
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "console_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "containment": {
+          "$ref": "#/$defs/Containment"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "out_of_scope": {
+          "default": false,
+          "type": "boolean"
+        },
+        "properties": {
+          "$ref": "#/$defs/EcsClusterProps"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_operations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "type": {
+          "const": "ecs_cluster",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "account_id",
+        "region",
+        "containment",
+        "type",
+        "properties"
+      ],
+      "title": "EcsClusterNode",
+      "type": "object"
+    },
+    "EcsClusterProps": {
+      "properties": {
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "EcsClusterProps",
+      "type": "object"
+    },
+    "EcsLoadBalancer": {
+      "properties": {
+        "container_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "container_port": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "target_group_arn": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "target_group_arn",
+        "container_name",
+        "container_port"
+      ],
+      "title": "EcsLoadBalancer",
+      "type": "object"
+    },
+    "EcsServiceNode": {
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "console_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "containment": {
+          "$ref": "#/$defs/Containment"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "out_of_scope": {
+          "default": false,
+          "type": "boolean"
+        },
+        "properties": {
+          "$ref": "#/$defs/EcsServiceProps"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_operations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "type": {
+          "const": "ecs_service",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "account_id",
+        "region",
+        "containment",
+        "type",
+        "properties"
+      ],
+      "title": "EcsServiceNode",
+      "type": "object"
+    },
+    "EcsServiceProps": {
+      "properties": {
+        "assign_public_ip": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "capacity_provider_strategy": {
+          "items": {
+            "$ref": "#/$defs/CapacityProviderItem"
+          },
+          "type": "array"
+        },
+        "cluster_arn": {
+          "type": "string"
+        },
+        "configured_security_group_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "configured_subnet_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "desired_count": {
+          "type": "integer"
+        },
+        "launch_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "load_balancers": {
+          "items": {
+            "$ref": "#/$defs/EcsLoadBalancer"
+          },
+          "type": "array"
+        },
+        "network_mode": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "running_count": {
+          "type": "integer"
+        },
+        "running_task_eni_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "cluster_arn",
+        "launch_type",
+        "network_mode",
+        "desired_count",
+        "running_count",
+        "assign_public_ip"
+      ],
+      "title": "EcsServiceProps",
+      "type": "object"
+    },
+    "EgressOnlyInternetGatewayNode": {
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "console_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "containment": {
+          "$ref": "#/$defs/Containment"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "out_of_scope": {
+          "default": false,
+          "type": "boolean"
+        },
+        "properties": {
+          "$ref": "#/$defs/GatewayProps"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_operations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "type": {
+          "const": "egress_only_internet_gateway",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "account_id",
+        "region",
+        "containment",
+        "type",
+        "properties"
+      ],
+      "title": "EgressOnlyInternetGatewayNode",
+      "type": "object"
+    },
+    "EmptyProps": {
+      "properties": {},
+      "title": "EmptyProps",
+      "type": "object"
+    },
+    "EndpointKind": {
+      "enum": [
+        "internet",
+        "node",
+        "cidr"
+      ],
+      "title": "EndpointKind",
+      "type": "string"
+    },
+    "EniAttachment": {
+      "properties": {
+        "device_index": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "network_card_index": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "instance_id",
+        "device_index",
+        "network_card_index"
+      ],
+      "title": "EniAttachment",
+      "type": "object"
+    },
+    "EniNode": {
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "console_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "containment": {
+          "$ref": "#/$defs/Containment"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "out_of_scope": {
+          "default": false,
+          "type": "boolean"
+        },
+        "properties": {
+          "$ref": "#/$defs/EniProps"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_operations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "type": {
+          "const": "eni",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "account_id",
+        "region",
+        "containment",
+        "type",
+        "properties"
+      ],
+      "title": "EniNode",
+      "type": "object"
+    },
+    "EniProps": {
+      "properties": {
+        "attachment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EniAttachment"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "interface_type": {
+          "type": "string"
+        },
+        "ipv4_prefixes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "ipv6_addresses": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "ipv6_prefixes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "private_ipv4s": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "public_ipv4": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requester_managed": {
+          "type": "boolean"
+        },
+        "security_group_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "source_dest_check": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subnet_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "interface_type",
+        "requester_managed",
+        "public_ipv4",
+        "subnet_id",
+        "attachment",
+        "source_dest_check"
+      ],
+      "title": "EniProps",
+      "type": "object"
+    },
+    "ErrorClass": {
+      "enum": [
+        "permission",
+        "throttling",
+        "network",
+        "region_disabled",
+        "service",
+        "client",
+        "unknown"
+      ],
+      "title": "ErrorClass",
+      "type": "string"
+    },
+    "Evidence": {
+      "properties": {
+        "collected_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "field_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "operation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "premises": {
+          "items": {
+            "$ref": "#/$defs/Premise"
+          },
+          "type": "array"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "rule_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "$ref": "#/$defs/EvidenceType"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "EvidenceType": {
+      "enum": [
+        "api_field",
+        "derivation"
+      ],
+      "title": "EvidenceType",
+      "type": "string"
+    },
+    "ExposureType": {
+      "enum": [
+        "network_reachability",
+        "resource_policy_public",
+        "none"
+      ],
+      "title": "ExposureType",
+      "type": "string"
+    },
+    "ExternalTargetNode": {
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "console_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "containment": {
+          "$ref": "#/$defs/Containment"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "out_of_scope": {
+          "default": false,
+          "type": "boolean"
+        },
+        "properties": {
+          "$ref": "#/$defs/ExternalTargetProps"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_operations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "type": {
+          "const": "external_target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "account_id",
+        "region",
+        "containment",
+        "type",
+        "properties"
+      ],
+      "title": "ExternalTargetNode",
+      "type": "object"
+    },
+    "ExternalTargetProps": {
+      "properties": {
+        "external_id": {
+          "type": "string"
+        },
+        "target_kind": {
+          "enum": [
+            "vpn_gateway",
+            "transit_gateway",
+            "vpc_peering",
+            "carrier_gateway",
+            "local_gateway",
+            "core_network",
+            "ip"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "target_kind",
+        "external_id"
+      ],
+      "title": "ExternalTargetProps",
+      "type": "object"
+    },
+    "Family": {
+      "enum": [
+        "ipv4",
+        "ipv6"
+      ],
+      "title": "Family",
+      "type": "string"
+    },
+    "Finding": {
+      "properties": {
+        "category": {
+          "$ref": "#/$defs/Category"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "decision": {
+          "$ref": "#/$defs/Decision"
+        },
+        "description": {
+          "default": "",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "type": "array"
+        },
+        "exposure_type": {
+          "$ref": "#/$defs/ExposureType"
+        },
+        "id": {
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "missing_data": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "path_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "resource_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "rule_id": {
+          "type": "string"
+        },
+        "rule_version": {
+          "type": "integer"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "rule_id",
+        "rule_version",
+        "category",
+        "exposure_type",
+        "severity",
+        "confidence",
+        "resource_ids",
+        "title",
+        "decision",
+        "evidence",
+        "missing_data",
+        "limitations"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "ForwardConfig": {
+      "properties": {
+        "stickiness_enabled": {
+          "default": false,
+          "type": "boolean"
+        },
+        "target_groups": {
+          "items": {
+            "$ref": "#/$defs/TargetGroupWeight"
+          },
+          "type": "array"
+        }
+      },
+      "title": "ForwardConfig",
+      "type": "object"
+    },
+    "GatewayProps": {
+      "properties": {
+        "vpc_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "vpc_id"
+      ],
+      "title": "GatewayProps",
+      "type": "object"
+    },
+    "HealthCheckSummary": {
+      "properties": {
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "port": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "protocol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "protocol",
+        "port"
+      ],
+      "title": "HealthCheckSummary",
+      "type": "object"
+    },
+    "Hop": {
+      "properties": {
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/HopCandidate"
+          },
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "type": "array"
+        },
+        "hop": {
+          "type": "string"
+        },
+        "missing_data": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "node": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "partial_ranges": {
+          "items": {
+            "$ref": "#/$defs/PartialRange"
+          },
+          "type": "array"
+        },
+        "segments": {
+          "items": {
+            "$ref": "#/$defs/HopSegment"
+          },
+          "type": "array"
+        },
+        "seq": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "seq",
+        "hop",
+        "node"
+      ],
+      "title": "Hop",
+      "type": "object"
+    },
+    "HopCandidate": {
+      "properties": {
+        "result": {
+          "$ref": "#/$defs/HopResult"
+        },
+        "subnet_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "subnet_id",
+        "result"
+      ],
+      "title": "HopCandidate",
+      "type": "object"
+    },
+    "HopResult": {
+      "enum": [
+        "pass",
+        "fail",
+        "unknown",
+        "not_applicable"
+      ],
+      "title": "HopResult",
+      "type": "string"
+    },
+    "HopSegment": {
+      "properties": {
+        "port_range": {
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "result": {
+          "$ref": "#/$defs/HopResult"
+        }
+      },
+      "required": [
+        "port_range",
+        "result"
+      ],
+      "title": "HopSegment",
+      "type": "object"
+    },
+    "InternetGatewayNode": {
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "console_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "containment": {
+          "$ref": "#/$defs/Containment"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "out_of_scope": {
+          "default": false,
+          "type": "boolean"
+        },
+        "properties": {
+          "$ref": "#/$defs/GatewayProps"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_operations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "type": {
+          "const": "internet_gateway",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "account_id",
+        "region",
+        "containment",
+        "type",
+        "properties"
+      ],
+      "title": "InternetGatewayNode",
+      "type": "object"
+    },
+    "InternetNode": {
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "console_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "containment": {
+          "$ref": "#/$defs/Containment"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "out_of_scope": {
+          "default": false,
+          "type": "boolean"
+        },
+        "properties": {
+          "$ref": "#/$defs/EmptyProps"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_operations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "type": {
+          "const": "internet",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "account_id",
+        "region",
+        "containment",
+        "type",
+        "properties"
+      ],
+      "title": "InternetNode",
+      "type": "object"
+    },
+    "Ipv4Classification": {
+      "enum": [
+        "public_route",
+        "nat_egress",
+        "private",
+        "other",
+        "blackhole"
+      ],
+      "title": "Ipv4Classification",
+      "type": "string"
+    },
+    "Ipv6Classification": {
+      "enum": [
+        "public_route",
+        "egress_only",
+        "private",
+        "other",
+        "blackhole",
+        "no_ipv6"
+      ],
+      "title": "Ipv6Classification",
+      "type": "string"
+    },
+    "LambdaFunctionNode": {
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "console_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "containment": {
+          "$ref": "#/$defs/Containment"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "out_of_scope": {
+          "default": false,
+          "type": "boolean"
+        },
+        "properties": {
+          "$ref": "#/$defs/LambdaFunctionProps"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_operations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "type": {
+          "const": "lambda_function",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "account_id",
+        "region",
+        "containment",
+        "type",
+        "properties"
+      ],
+      "title": "LambdaFunctionNode",
+      "type": "object"
+    },
+    "LambdaFunctionProps": {
+      "properties": {
+        "env_var_count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "ipv6_allowed_for_dual_stack": {
+          "default": false,
+          "type": "boolean"
+        },
+        "role_arn": {
+          "type": "string"
+        },
+        "runtime": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "vpc_security_group_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "vpc_subnet_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "runtime",
+        "role_arn"
+      ],
+      "title": "LambdaFunctionProps",
+      "type": "object"
+    },
+    "LbIpAddressType": {
+      "enum": [
+        "ipv4",
+        "dualstack",
+        "dualstack-without-public-ipv4"
+      ],
+      "title": "LbIpAddressType",
+      "type": "string"
+    },
+    "LbScheme": {
+      "enum": [
+        "internet-facing",
+        "internal"
+      ],
+      "title": "LbScheme",
+      "type": "string"
+    },
+    "LbType": {
+      "enum": [
+        "application",
+        "network",
+        "gateway"
+      ],
+      "title": "LbType",
+      "type": "string"
+    },
+    "Listener": {
+      "properties": {
+        "arn": {
+          "type": "string"
+        },
+        "default_actions": {
+          "items": {
+            "$ref": "#/$defs/ListenerAction"
+          },
+          "type": "array"
+        },
+        "port": {
+          "type": "integer"
+        },
+        "protocol": {
+          "type": "string"
+        },
+        "rules": {
+          "items": {
+            "$ref": "#/$defs/ListenerRule"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "arn",
+        "protocol",
+        "port"
+      ],
+      "title": "Listener",
+      "type": "object"
+    },
+    "ListenerAction": {
+      "properties": {
+        "authenticate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AuthenticateConfig"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "forward": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ForwardConfig"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "order": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "type": {
+          "$ref": "#/$defs/ListenerActionType"
+        }
+      },
+      "required": [
+        "order",
+        "type"
+      ],
+      "title": "ListenerAction",
+      "type": "object"
+    },
+    "ListenerActionType": {
+      "enum": [
+        "forward",
+        "authenticate-oidc",
+        "authenticate-cognito",
+        "redirect",
+        "fixed-response"
+      ],
+      "title": "ListenerActionType",
+      "type": "string"
+    },
+    "ListenerRule": {
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/ListenerAction"
+          },
+          "type": "array"
+        },
+        "arn": {
+          "type": "string"
+        },
+        "conditions": {
+          "items": {
+            "$ref": "#/$defs/RuleCondition"
+          },
+          "type": "array"
+        },
+        "priority": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "const": "default",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "required": [
+        "arn",
+        "priority"
+      ],
+      "title": "ListenerRule",
+      "type": "object"
+    },
+    "LoadBalancerNode": {
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "console_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "containment": {
+          "$ref": "#/$defs/Containment"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "out_of_scope": {
+          "default": false,
+          "type": "boolean"
+        },
+        "properties": {
+          "$ref": "#/$defs/LoadBalancerProps"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_operations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "type": {
+          "const": "load_balancer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "account_id",
+        "region",
+        "containment",
+        "type",
+        "properties"
+      ],
+      "title": "LoadBalancerNode",
+      "type": "object"
+    },
+    "LoadBalancerProps": {
+      "properties": {
+        "az_mappings": {
+          "items": {
+            "$ref": "#/$defs/AzMapping"
+          },
+          "type": "array"
+        },
+        "dns_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ip_address_type": {
+          "$ref": "#/$defs/LbIpAddressType"
+        },
+        "lb_type": {
+          "$ref": "#/$defs/LbType"
+        },
+        "listeners": {
+          "items": {
+            "$ref": "#/$defs/Listener"
+          },
+          "type": "array"
+        },
+        "rules_collected": {
+          "type": "boolean"
+        },
+        "scheme": {
+          "$ref": "#/$defs/LbScheme"
+        },
+        "security_group_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sg_enforced": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "lb_type",
+        "scheme",
+        "ip_address_type",
+        "dns_name",
+        "sg_enforced",
+        "rules_collected"
+      ],
+      "title": "LoadBalancerProps",
+      "type": "object"
+    },
+    "Metadata": {
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "generated_at": {
+          "type": "string"
+        },
+        "partition": {
+          "default": "aws",
+          "type": "string"
+        },
+        "redaction": {
+          "$ref": "#/$defs/Redaction"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "sdk": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SdkVersions"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "tool_version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "tool_version",
+        "generated_at",
+        "account_id"
+      ],
+      "title": "Metadata",
+      "type": "object"
+    },
+    "NaclAction": {
+      "enum": [
+        "allow",
+        "deny"
+      ],
+      "title": "NaclAction",
+      "type": "string"
+    },
+    "NaclEntry": {
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/NaclAction"
+        },
+        "cidr_v4": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "cidr_v6": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "egress": {
+          "type": "boolean"
+        },
+        "port_range": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "protocol": {
+          "type": "string"
+        },
+        "rule_number": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "rule_number",
+        "egress",
+        "protocol",
+        "port_range",
+        "action"
+      ],
+      "title": "NaclEntry",
+      "type": "object"
+    },
+    "NatGatewayNode": {
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "console_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "containment": {
+          "$ref": "#/$defs/Containment"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "out_of_scope": {
+          "default": false,
+          "type": "boolean"
+        },
+        "properties": {
+          "$ref": "#/$defs/NatGatewayProps"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_operations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "type": {
+          "const": "nat_gateway",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "account_id",
+        "region",
+        "containment",
+        "type",
+        "properties"
+      ],
+      "title": "NatGatewayNode",
+      "type": "object"
+    },
+    "NatGatewayProps": {
+      "properties": {
+        "connectivity_type": {
+          "type": "string"
+        },
+        "private_ipv4s": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "public_ipv4s": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "state": {
+          "type": "string"
+        },
+        "subnet_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "subnet_id",
+        "connectivity_type",
+        "state"
+      ],
+      "title": "NatGatewayProps",
+      "type": "object"
+    },
+    "NetworkAclNode": {
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "console_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "containment": {
+          "$ref": "#/$defs/Containment"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "out_of_scope": {
+          "default": false,
+          "type": "boolean"
+        },
+        "properties": {
+          "$ref": "#/$defs/NetworkAclProps"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_operations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "type": {
+          "const": "network_acl",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "account_id",
+        "region",
+        "containment",
+        "type",
+        "properties"
+      ],
+      "title": "NetworkAclNode",
+      "type": "object"
+    },
+    "NetworkAclProps": {
+      "properties": {
+        "entries": {
+          "items": {
+            "$ref": "#/$defs/NaclEntry"
+          },
+          "type": "array"
+        },
+        "is_default": {
+          "type": "boolean"
+        },
+        "vpc_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "vpc_id",
+        "is_default"
+      ],
+      "title": "NetworkAclProps",
+      "type": "object"
+    },
+    "NodeType": {
+      "enum": [
+        "account",
+        "region",
+        "aws_managed_network",
+        "vpc",
+        "az",
+        "subnet",
+        "internet",
+        "internet_gateway",
+        "egress_only_internet_gateway",
+        "nat_gateway",
+        "vpc_endpoint",
+        "route_table",
+        "network_acl",
+        "security_group",
+        "eni",
+        "ec2_instance",
+        "load_balancer",
+        "target_group",
+        "rds_instance",
+        "ecs_cluster",
+        "ecs_service",
+        "lambda_function",
+        "s3_bucket",
+        "external_target"
+      ],
+      "title": "NodeType",
+      "type": "string"
+    },
+    "PartialRange": {
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/NaclAction"
+        },
+        "cidr": {
+          "type": "string"
+        },
+        "rule_number": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "cidr",
+        "action"
+      ],
+      "title": "PartialRange",
+      "type": "object"
+    },
+    "Path": {
+      "properties": {
+        "attributes": {
+          "$ref": "#/$defs/PathAttributes"
+        },
+        "destination": {
+          "$ref": "#/$defs/PathEndpoint"
+        },
+        "hops": {
+          "items": {
+            "$ref": "#/$defs/Hop"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "path_type": {
+          "$ref": "#/$defs/PathType"
+        },
+        "planner": {
+          "type": "string"
+        },
+        "protocol": {
+          "$ref": "#/$defs/Protocol"
+        },
+        "segments": {
+          "items": {
+            "$ref": "#/$defs/PathSegment"
+          },
+          "type": "array"
+        },
+        "source": {
+          "$ref": "#/$defs/PathEndpoint"
+        },
+        "verdict": {
+          "$ref": "#/$defs/PathVerdict"
+        },
+        "via": {
+          "$ref": "#/$defs/PathVia"
+        }
+      },
+      "required": [
+        "id",
+        "path_type",
+        "planner",
+        "source",
+        "destination",
+        "protocol",
+        "verdict"
+      ],
+      "title": "Path",
+      "type": "object"
+    },
+    "PathAttributes": {
+      "properties": {
+        "failover_verdict": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PathVerdict"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "requires_authentication": {
+          "default": false,
+          "type": "boolean"
+        },
+        "restricted_sources": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "terminates_at_listener": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "title": "PathAttributes",
+      "type": "object"
+    },
+    "PathEndpoint": {
+      "properties": {
+        "cidr": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "family": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Family"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "$ref": "#/$defs/EndpointKind"
+        },
+        "node": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "PathEndpoint",
+      "type": "object"
+    },
+    "PathSegment": {
+      "properties": {
+        "port_range": {
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "verdict": {
+          "$ref": "#/$defs/HopResult"
+        }
+      },
+      "required": [
+        "port_range",
+        "verdict"
+      ],
+      "title": "PathSegment",
+      "type": "object"
+    },
+    "PathType": {
+      "enum": [
+        "internet_inbound",
+        "internet_outbound",
+        "internal",
+        "service"
+      ],
+      "title": "PathType",
+      "type": "string"
+    },
+    "PathVerdict": {
+      "enum": [
+        "reachable_by_config",
+        "partially_reachable",
+        "indeterminate",
+        "blocked"
+      ],
+      "title": "PathVerdict",
+      "type": "string"
+    },
+    "PathVia": {
+      "properties": {
+        "action_order": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "az": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "conditions_summary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "listener": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "rule_priority": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "const": "default",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "target_group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "PathVia",
+      "type": "object"
+    },
+    "PreCollectionScope": {
+      "properties": {
+        "regions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "services": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "title": "PreCollectionScope",
+      "type": "object"
+    },
+    "PrefixList": {
+      "description": "Managed prefix list referenced by an SG rule or route (docs/QUESTIONS.md Q-010).\n\n`entries` is null when GetManagedPrefixListEntries failed (analysis treats it as unknown).",
+      "properties": {
+        "address_family": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "entries": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "owner_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "region": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "region",
+        "name",
+        "address_family",
+        "owner_id",
+        "entries"
+      ],
+      "title": "PrefixList",
+      "type": "object"
+    },
+    "Premise": {
+      "properties": {
+        "field": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "id": {
+          "type": "string"
+        },
+        "ref_type": {
+          "$ref": "#/$defs/PremiseRefType"
+        }
+      },
+      "required": [
+        "ref_type",
+        "id"
+      ],
+      "title": "Premise",
+      "type": "object"
+    },
+    "PremiseRefType": {
+      "enum": [
+        "relationship",
+        "node_property"
+      ],
+      "title": "PremiseRefType",
+      "type": "string"
+    },
+    "Protocol": {
+      "enum": [
+        "tcp",
+        "udp"
+      ],
+      "title": "Protocol",
+      "type": "string"
+    },
+    "RdsInstanceNode": {
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "console_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "containment": {
+          "$ref": "#/$defs/Containment"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "out_of_scope": {
+          "default": false,
+          "type": "boolean"
+        },
+        "properties": {
+          "$ref": "#/$defs/RdsInstanceProps"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_operations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "type": {
+          "const": "rds_instance",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "account_id",
+        "region",
+        "containment",
+        "type",
+        "properties"
+      ],
+      "title": "RdsInstanceNode",
+      "type": "object"
+    },
+    "RdsInstanceProps": {
+      "properties": {
+        "az": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "db_subnet_group_subnet_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "endpoint_port": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "engine": {
+          "type": "string"
+        },
+        "instance_class": {
+          "type": "string"
+        },
+        "multi_az": {
+          "type": "boolean"
+        },
+        "network_type": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RdsNetworkType"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "publicly_accessible": {
+          "type": "boolean"
+        },
+        "secondary_az": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "security_group_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "engine",
+        "instance_class",
+        "multi_az",
+        "publicly_accessible",
+        "endpoint_port",
+        "az",
+        "secondary_az",
+        "network_type"
+      ],
+      "title": "RdsInstanceProps",
+      "type": "object"
+    },
+    "RdsNetworkType": {
+      "enum": [
+        "IPV4",
+        "DUAL"
+      ],
+      "title": "RdsNetworkType",
+      "type": "string"
+    },
+    "Redaction": {
+      "properties": {
+        "level": {
+          "$ref": "#/$defs/RedactionLevel",
+          "default": "none"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "salt_fingerprint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "Redaction",
+      "type": "object"
+    },
+    "RedactionLevel": {
+      "enum": [
+        "none",
+        "basic",
+        "standard",
+        "strict"
+      ],
+      "title": "RedactionLevel",
+      "type": "string"
+    },
+    "RegionNode": {
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "console_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "containment": {
+          "$ref": "#/$defs/Containment"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "out_of_scope": {
+          "default": false,
+          "type": "boolean"
+        },
+        "properties": {
+          "$ref": "#/$defs/EmptyProps"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_operations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "type": {
+          "const": "region",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "account_id",
+        "region",
+        "containment",
+        "type",
+        "properties"
+      ],
+      "title": "RegionNode",
+      "type": "object"
+    },
+    "Relationship": {
+      "properties": {
+        "category": {
+          "$ref": "#/$defs/RelationshipCategory"
+        },
+        "certainty": {
+          "$ref": "#/$defs/Certainty"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/RelationshipKind"
+        },
+        "properties": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "source": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "kind",
+        "source",
+        "target",
+        "certainty",
+        "evidence"
+      ],
+      "title": "Relationship",
+      "type": "object"
+    },
+    "RelationshipCategory": {
+      "enum": [
+        "network_attachment",
+        "traffic"
+      ],
+      "title": "RelationshipCategory",
+      "type": "string"
+    },
+    "RelationshipKind": {
+      "enum": [
+        "eni_attached_to",
+        "eni_in_subnet",
+        "uses_security_group",
+        "subnet_route_table",
+        "subnet_network_acl",
+        "gateway_attached_to_vpc",
+        "lb_in_subnet",
+        "configured_in_subnet",
+        "db_subnet_group_member",
+        "endpoint_in_subnet",
+        "route",
+        "listener_forwards",
+        "targets",
+        "service_registers"
+      ],
+      "title": "RelationshipKind",
+      "type": "string"
+    },
+    "Route": {
+      "properties": {
+        "destination": {
+          "type": "string"
+        },
+        "family": {
+          "$ref": "#/$defs/RouteFamily"
+        },
+        "state": {
+          "type": "string"
+        },
+        "target_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "target_type": {
+          "$ref": "#/$defs/RouteTargetType"
+        },
+        "via_instance_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "family",
+        "destination",
+        "target_type",
+        "target_id",
+        "state"
+      ],
+      "title": "Route",
+      "type": "object"
+    },
+    "RouteFamily": {
+      "enum": [
+        "ipv4",
+        "ipv6",
+        "prefix_list"
+      ],
+      "title": "RouteFamily",
+      "type": "string"
+    },
+    "RouteTableNode": {
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "console_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "containment": {
+          "$ref": "#/$defs/Containment"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "out_of_scope": {
+          "default": false,
+          "type": "boolean"
+        },
+        "properties": {
+          "$ref": "#/$defs/RouteTableProps"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_operations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "type": {
+          "const": "route_table",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "account_id",
+        "region",
+        "containment",
+        "type",
+        "properties"
+      ],
+      "title": "RouteTableNode",
+      "type": "object"
+    },
+    "RouteTableProps": {
+      "properties": {
+        "is_main": {
+          "type": "boolean"
+        },
+        "routes": {
+          "items": {
+            "$ref": "#/$defs/Route"
+          },
+          "type": "array"
+        },
+        "vpc_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "vpc_id",
+        "is_main"
+      ],
+      "title": "RouteTableProps",
+      "type": "object"
+    },
+    "RouteTargetType": {
+      "description": "SPEC §4.8 Route target mapping table, column `target_type`.",
+      "enum": [
+        "local",
+        "internet_gateway",
+        "vpn_gateway",
+        "vpc_endpoint",
+        "egress_only_internet_gateway",
+        "nat_gateway",
+        "eni",
+        "instance",
+        "transit_gateway",
+        "vpc_peering",
+        "carrier_gateway",
+        "local_gateway",
+        "core_network",
+        "unknown"
+      ],
+      "title": "RouteTargetType",
+      "type": "string"
+    },
+    "RoutingClassification": {
+      "properties": {
+        "ipv4": {
+          "$ref": "#/$defs/Ipv4Classification"
+        },
+        "ipv6": {
+          "$ref": "#/$defs/Ipv6Classification"
+        }
+      },
+      "required": [
+        "ipv4",
+        "ipv6"
+      ],
+      "title": "RoutingClassification",
+      "type": "object"
+    },
+    "RoutingSummary": {
+      "properties": {
+        "classification": {
+          "$ref": "#/$defs/RoutingClassification"
+        },
+        "has_more_specific_routes_to_appliances": {
+          "type": "boolean"
+        },
+        "ipv4_default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DefaultRoute"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ipv6_default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DefaultRoute"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "ipv4_default",
+        "ipv6_default",
+        "has_more_specific_routes_to_appliances",
+        "classification"
+      ],
+      "title": "RoutingSummary",
+      "type": "object"
+    },
+    "RuleCondition": {
+      "additionalProperties": true,
+      "description": "API response structure kept verbatim (`*Config` objects included).",
+      "properties": {
+        "field": {
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "field"
+      ],
+      "title": "RuleCondition",
+      "type": "object"
+    },
+    "S3BucketNode": {
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "console_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "containment": {
+          "$ref": "#/$defs/Containment"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "out_of_scope": {
+          "default": false,
+          "type": "boolean"
+        },
+        "properties": {
+          "$ref": "#/$defs/S3BucketProps"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_operations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "type": {
+          "const": "s3_bucket",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "account_id",
+        "region",
+        "containment",
+        "type",
+        "properties"
+      ],
+      "title": "S3BucketNode",
+      "type": "object"
+    },
+    "S3BucketProps": {
+      "properties": {
+        "acl_public_grants": {
+          "items": {
+            "$ref": "#/$defs/AclGrant"
+          },
+          "type": "array"
+        },
+        "bpa_bucket": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BpaFlags"
+            },
+            {
+              "const": "not_collected",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "not_collected"
+        },
+        "policy_is_public": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "region",
+        "policy_is_public"
+      ],
+      "title": "S3BucketProps",
+      "type": "object"
+    },
+    "Scope": {
+      "properties": {
+        "default_view": {
+          "$ref": "#/$defs/DefaultViewScope"
+        },
+        "pre_collection": {
+          "$ref": "#/$defs/PreCollectionScope"
+        },
+        "trimmed": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "title": "Scope",
+      "type": "object"
+    },
+    "SdkVersions": {
+      "properties": {
+        "boto3": {
+          "type": "string"
+        },
+        "botocore": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "boto3",
+        "botocore"
+      ],
+      "title": "SdkVersions",
+      "type": "object"
+    },
+    "SecurityGroupNode": {
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "console_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "containment": {
+          "$ref": "#/$defs/Containment"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "out_of_scope": {
+          "default": false,
+          "type": "boolean"
+        },
+        "properties": {
+          "$ref": "#/$defs/SecurityGroupProps"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_operations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "type": {
+          "const": "security_group",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "account_id",
+        "region",
+        "containment",
+        "type",
+        "properties"
+      ],
+      "title": "SecurityGroupNode",
+      "type": "object"
+    },
+    "SecurityGroupProps": {
+      "properties": {
+        "egress": {
+          "items": {
+            "$ref": "#/$defs/SgRule"
+          },
+          "type": "array"
+        },
+        "ingress": {
+          "items": {
+            "$ref": "#/$defs/SgRule"
+          },
+          "type": "array"
+        },
+        "vpc_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "vpc_id"
+      ],
+      "title": "SecurityGroupProps",
+      "type": "object"
+    },
+    "Severity": {
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "info"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "SgRule": {
+      "properties": {
+        "from_port": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "protocol": {
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SgSource"
+          },
+          "type": "array"
+        },
+        "to_port": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "protocol",
+        "from_port",
+        "to_port"
+      ],
+      "title": "SgRule",
+      "type": "object"
+    },
+    "SgSource": {
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/SgSourceKind"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "value"
+      ],
+      "title": "SgSource",
+      "type": "object"
+    },
+    "SgSourceKind": {
+      "enum": [
+        "cidr_v4",
+        "cidr_v6",
+        "sg",
+        "prefix_list"
+      ],
+      "title": "SgSourceKind",
+      "type": "string"
+    },
+    "SubnetNode": {
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "console_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "containment": {
+          "$ref": "#/$defs/Containment"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "out_of_scope": {
+          "default": false,
+          "type": "boolean"
+        },
+        "properties": {
+          "$ref": "#/$defs/SubnetProps"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_operations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "type": {
+          "const": "subnet",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "account_id",
+        "region",
+        "containment",
+        "type",
+        "properties"
+      ],
+      "title": "SubnetNode",
+      "type": "object"
+    },
+    "SubnetProps": {
+      "properties": {
+        "assign_ipv6_on_creation": {
+          "type": "boolean"
+        },
+        "az": {
+          "type": "string"
+        },
+        "cidr_ipv4": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cidr_ipv6": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "ipv6_native": {
+          "type": "boolean"
+        },
+        "map_public_ip_on_launch": {
+          "type": "boolean"
+        },
+        "routing_summary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RoutingSummary"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "cidr_ipv4",
+        "az",
+        "map_public_ip_on_launch",
+        "assign_ipv6_on_creation",
+        "ipv6_native",
+        "routing_summary"
+      ],
+      "title": "SubnetProps",
+      "type": "object"
+    },
+    "Target": {
+      "properties": {
+        "az": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "health_state": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "port": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "port",
+        "az",
+        "health_state"
+      ],
+      "title": "Target",
+      "type": "object"
+    },
+    "TargetGroupNode": {
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "console_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "containment": {
+          "$ref": "#/$defs/Containment"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "out_of_scope": {
+          "default": false,
+          "type": "boolean"
+        },
+        "properties": {
+          "$ref": "#/$defs/TargetGroupProps"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_operations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "type": {
+          "const": "target_group",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "account_id",
+        "region",
+        "containment",
+        "type",
+        "properties"
+      ],
+      "title": "TargetGroupNode",
+      "type": "object"
+    },
+    "TargetGroupProps": {
+      "properties": {
+        "health_check": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HealthCheckSummary"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "port": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "protocol": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "target_type": {
+          "$ref": "#/$defs/TargetType"
+        },
+        "targets": {
+          "items": {
+            "$ref": "#/$defs/Target"
+          },
+          "type": "array"
+        },
+        "vpc_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "target_type",
+        "protocol",
+        "port",
+        "vpc_id",
+        "health_check"
+      ],
+      "title": "TargetGroupProps",
+      "type": "object"
+    },
+    "TargetGroupWeight": {
+      "properties": {
+        "arn": {
+          "type": "string"
+        },
+        "weight": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "arn",
+        "weight"
+      ],
+      "title": "TargetGroupWeight",
+      "type": "object"
+    },
+    "TargetType": {
+      "enum": [
+        "instance",
+        "ip",
+        "lambda",
+        "alb"
+      ],
+      "title": "TargetType",
+      "type": "string"
+    },
+    "Unresolved": {
+      "properties": {
+        "candidates": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "detail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expected_kind": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "reason": {
+          "$ref": "#/$defs/UnresolvedReason"
+        },
+        "subject": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "subject",
+        "expected_kind",
+        "reason"
+      ],
+      "title": "Unresolved",
+      "type": "object"
+    },
+    "UnresolvedReason": {
+      "enum": [
+        "ambiguous",
+        "not_collected",
+        "permission_denied",
+        "unsupported",
+        "external"
+      ],
+      "title": "UnresolvedReason",
+      "type": "string"
+    },
+    "VpcEndpointNode": {
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "console_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "containment": {
+          "$ref": "#/$defs/Containment"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "out_of_scope": {
+          "default": false,
+          "type": "boolean"
+        },
+        "properties": {
+          "$ref": "#/$defs/VpcEndpointProps"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_operations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "type": {
+          "const": "vpc_endpoint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "account_id",
+        "region",
+        "containment",
+        "type",
+        "properties"
+      ],
+      "title": "VpcEndpointNode",
+      "type": "object"
+    },
+    "VpcEndpointProps": {
+      "properties": {
+        "route_table_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "service_name": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "subnet_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "vpc_endpoint_type": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "vpc_endpoint_type",
+        "service_name",
+        "state"
+      ],
+      "title": "VpcEndpointProps",
+      "type": "object"
+    },
+    "VpcNode": {
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "console_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "containment": {
+          "$ref": "#/$defs/Containment"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "out_of_scope": {
+          "default": false,
+          "type": "boolean"
+        },
+        "properties": {
+          "$ref": "#/$defs/VpcProps"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_operations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "type": {
+          "const": "vpc",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "account_id",
+        "region",
+        "containment",
+        "type",
+        "properties"
+      ],
+      "title": "VpcNode",
+      "type": "object"
+    },
+    "VpcProps": {
+      "properties": {
+        "cidr_ipv4_blocks": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "cidr_ipv6_blocks": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "is_default": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "title": "VpcProps",
+      "type": "object"
+    }
+  },
+  "$id": "https://infraviz.dev/schema/snapshot-2.0.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "analysis_coverage": {
+      "items": {
+        "$ref": "#/$defs/AnalysisCoverage"
+      },
+      "type": "array"
+    },
+    "collection": {
+      "$ref": "#/$defs/Collection"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "type": "array"
+    },
+    "metadata": {
+      "$ref": "#/$defs/Metadata"
+    },
+    "nodes": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "account": "#/$defs/AccountNode",
+            "aws_managed_network": "#/$defs/AwsManagedNetworkNode",
+            "az": "#/$defs/AzNode",
+            "ec2_instance": "#/$defs/Ec2InstanceNode",
+            "ecs_cluster": "#/$defs/EcsClusterNode",
+            "ecs_service": "#/$defs/EcsServiceNode",
+            "egress_only_internet_gateway": "#/$defs/EgressOnlyInternetGatewayNode",
+            "eni": "#/$defs/EniNode",
+            "external_target": "#/$defs/ExternalTargetNode",
+            "internet": "#/$defs/InternetNode",
+            "internet_gateway": "#/$defs/InternetGatewayNode",
+            "lambda_function": "#/$defs/LambdaFunctionNode",
+            "load_balancer": "#/$defs/LoadBalancerNode",
+            "nat_gateway": "#/$defs/NatGatewayNode",
+            "network_acl": "#/$defs/NetworkAclNode",
+            "rds_instance": "#/$defs/RdsInstanceNode",
+            "region": "#/$defs/RegionNode",
+            "route_table": "#/$defs/RouteTableNode",
+            "s3_bucket": "#/$defs/S3BucketNode",
+            "security_group": "#/$defs/SecurityGroupNode",
+            "subnet": "#/$defs/SubnetNode",
+            "target_group": "#/$defs/TargetGroupNode",
+            "vpc": "#/$defs/VpcNode",
+            "vpc_endpoint": "#/$defs/VpcEndpointNode"
+          },
+          "propertyName": "type"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/AccountNode"
+          },
+          {
+            "$ref": "#/$defs/RegionNode"
+          },
+          {
+            "$ref": "#/$defs/AwsManagedNetworkNode"
+          },
+          {
+            "$ref": "#/$defs/VpcNode"
+          },
+          {
+            "$ref": "#/$defs/AzNode"
+          },
+          {
+            "$ref": "#/$defs/SubnetNode"
+          },
+          {
+            "$ref": "#/$defs/InternetNode"
+          },
+          {
+            "$ref": "#/$defs/InternetGatewayNode"
+          },
+          {
+            "$ref": "#/$defs/EgressOnlyInternetGatewayNode"
+          },
+          {
+            "$ref": "#/$defs/NatGatewayNode"
+          },
+          {
+            "$ref": "#/$defs/VpcEndpointNode"
+          },
+          {
+            "$ref": "#/$defs/RouteTableNode"
+          },
+          {
+            "$ref": "#/$defs/NetworkAclNode"
+          },
+          {
+            "$ref": "#/$defs/SecurityGroupNode"
+          },
+          {
+            "$ref": "#/$defs/EniNode"
+          },
+          {
+            "$ref": "#/$defs/Ec2InstanceNode"
+          },
+          {
+            "$ref": "#/$defs/LoadBalancerNode"
+          },
+          {
+            "$ref": "#/$defs/TargetGroupNode"
+          },
+          {
+            "$ref": "#/$defs/RdsInstanceNode"
+          },
+          {
+            "$ref": "#/$defs/EcsClusterNode"
+          },
+          {
+            "$ref": "#/$defs/EcsServiceNode"
+          },
+          {
+            "$ref": "#/$defs/LambdaFunctionNode"
+          },
+          {
+            "$ref": "#/$defs/S3BucketNode"
+          },
+          {
+            "$ref": "#/$defs/ExternalTargetNode"
+          }
+        ]
+      },
+      "type": "array"
+    },
+    "paths": {
+      "items": {
+        "$ref": "#/$defs/Path"
+      },
+      "type": "array"
+    },
+    "prefix_lists": {
+      "items": {
+        "$ref": "#/$defs/PrefixList"
+      },
+      "type": "array"
+    },
+    "relationships": {
+      "items": {
+        "$ref": "#/$defs/Relationship"
+      },
+      "type": "array"
+    },
+    "schema_version": {
+      "default": "2.0",
+      "pattern": "^2\\.\\d+$",
+      "type": "string"
+    },
+    "unresolved": {
+      "items": {
+        "$ref": "#/$defs/Unresolved"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "metadata"
+  ],
+  "title": "Snapshot",
+  "type": "object"
+}

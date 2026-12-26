@@ -1,0 +1,641 @@
+{
+  "diff_version": "1.0",
+  "old": {
+    "account_id": "123456789012",
+    "generated_at": "2026-11-18T09:00:00Z",
+    "schema_version": "2.0",
+    "redaction_level": "none",
+    "salt_fingerprint": null,
+    "node_count": 27,
+    "relationship_count": 26
+  },
+  "new": {
+    "account_id": "123456789012",
+    "generated_at": "2026-11-18T09:00:00Z",
+    "schema_version": "2.0",
+    "redaction_level": "none",
+    "salt_fingerprint": null,
+    "node_count": 28,
+    "relationship_count": 28
+  },
+  "changes": [
+    {
+      "id": "change:fbcb74d0bd6c7422",
+      "classification": "exposure_change",
+      "subject": "finding:54c5056149e9d639",
+      "node_type": null,
+      "summary": "NET-002 resolved: Load balancer web-alb reachable from the internet on TCP 443 (IPv4)",
+      "before": {
+        "category": "configuration_exposure",
+        "confidence": "medium",
+        "decision": {
+          "basis": "all_hops_pass",
+          "confidence_rules_applied": [
+            "CONF-DERIVED-EVIDENCE",
+            "CONF-UNVERIFIED"
+          ],
+          "decisive_hops": [
+            "lb_public_node",
+            "route_to_internet",
+            "nacl_inbound",
+            "nacl_return",
+            "security_group",
+            "listener"
+          ],
+          "failed_hops": [],
+          "unknown_hops": []
+        },
+        "description": "",
+        "evidence": [
+          {
+            "collected_at": null,
+            "field_path": "LoadBalancers[].IpAddressType",
+            "operation": "elbv2:DescribeLoadBalancers",
+            "premises": [],
+            "region": "ap-northeast-2",
+            "rule_id": null,
+            "type": "api_field"
+          },
+          {
+            "collected_at": null,
+            "field_path": null,
+            "operation": null,
+            "premises": [
+              {
+                "field": null,
+                "id": "rel:network_attachment:lb_in_subnet:arn:aws:elasticloadbalancing:ap-northeast-2:123456789012:loadbalancer/app/web-alb/1:arn:aws:ec2:ap-northeast-2:123456789012:subnet/subnet-puba",
+                "ref_type": "relationship"
+              },
+              {
+                "field": "properties.scheme",
+                "id": "arn:aws:elasticloadbalancing:ap-northeast-2:123456789012:loadbalancer/app/web-alb/1",
+                "ref_type": "node_property"
+              }
+            ],
+            "region": "ap-northeast-2",
+            "rule_id": "DERIVE-LB-NODE-PER-SUBNET",
+            "type": "derivation"
+          },
+          {
+            "collected_at": "2026-11-18T09:00:00Z",
+            "field_path": "RouteTables[].Associations[].SubnetId",
+            "operation": "ec2:DescribeRouteTables",
+            "premises": [],
+            "region": "ap-northeast-2",
+            "rule_id": null,
+            "type": "api_field"
+          },
+          {
+            "collected_at": null,
+            "field_path": "RouteTables[].Routes[]",
+            "operation": "ec2:DescribeRouteTables",
+            "premises": [],
+            "region": "ap-northeast-2",
+            "rule_id": null,
+            "type": "api_field"
+          },
+          {
+            "collected_at": "2026-11-18T09:00:00Z",
+            "field_path": "NetworkAcls[].Associations[].SubnetId",
+            "operation": "ec2:DescribeNetworkAcls",
+            "premises": [],
+            "region": "ap-northeast-2",
+            "rule_id": null,
+            "type": "api_field"
+          },
+          {
+            "collected_at": null,
+            "field_path": "NetworkAcls[].Entries[]",
+            "operation": "ec2:DescribeNetworkAcls",
+            "premises": [],
+            "region": "ap-northeast-2",
+            "rule_id": null,
+            "type": "api_field"
+          },
+          {
+            "collected_at": "2026-11-18T09:00:00Z",
+            "field_path": "NetworkAcls[].Associations[].SubnetId",
+            "operation": "ec2:DescribeNetworkAcls",
+            "premises": [],
+            "region": "ap-northeast-2",
+            "rule_id": null,
+            "type": "api_field"
+          },
+          {
+            "collected_at": null,
+            "field_path": "NetworkAcls[].Entries[]",
+            "operation": "ec2:DescribeNetworkAcls",
+            "premises": [],
+            "region": "ap-northeast-2",
+            "rule_id": null,
+            "type": "api_field"
+          },
+          {
+            "collected_at": null,
+            "field_path": "SecurityGroups[].IpPermissions[]",
+            "operation": "ec2:DescribeSecurityGroups",
+            "premises": [],
+            "region": "ap-northeast-2",
+            "rule_id": null,
+            "type": "api_field"
+          },
+          {
+            "collected_at": null,
+            "field_path": "Listeners[].Port",
+            "operation": "elbv2:DescribeListeners",
+            "premises": [],
+            "region": "ap-northeast-2",
+            "rule_id": null,
+            "type": "api_field"
+          }
+        ],
+        "exposure_type": "network_reachability",
+        "id": "finding:54c5056149e9d639",
+        "limitations": [
+          "Configuration-based result: OS firewalls, listening processes and application authentication are not checked."
+        ],
+        "missing_data": [],
+        "path_id": "path:internet_inbound:adf08ece353a4e79",
+        "resource_ids": [
+          "arn:aws:ec2:ap-northeast-2:123456789012:instance/i-web1",
+          "arn:aws:ec2:ap-northeast-2:123456789012:instance/i-web2",
+          "arn:aws:elasticloadbalancing:ap-northeast-2:123456789012:loadbalancer/app/web-alb/1"
+        ],
+        "rule_id": "NET-002",
+        "rule_version": 1,
+        "severity": "low",
+        "title": "Load balancer web-alb reachable from the internet on TCP 443 (IPv4)"
+      },
+      "after": null,
+      "impact": [
+        "arn:aws:ec2:ap-northeast-2:123456789012:instance/i-web1",
+        "arn:aws:ec2:ap-northeast-2:123456789012:instance/i-web2",
+        "arn:aws:elasticloadbalancing:ap-northeast-2:123456789012:loadbalancer/app/web-alb/1"
+      ],
+      "volatile": false
+    },
+    {
+      "id": "change:56ad61f6d324bdef",
+      "classification": "exposure_change",
+      "subject": "path:internet_inbound:2aff8a6a71071ee8",
+      "node_type": null,
+      "summary": "path to web2 (TCP 443, ap-northeast-2c): reachable_by_config -> blocked",
+      "before": "reachable_by_config",
+      "after": "blocked",
+      "impact": [
+        "arn:aws:ec2:ap-northeast-2:123456789012:instance/i-web2"
+      ],
+      "volatile": false
+    },
+    {
+      "id": "change:c8ca038cf9c48ae1",
+      "classification": "exposure_change",
+      "subject": "path:internet_inbound:382f550b0a8f6249",
+      "node_type": null,
+      "summary": "path to web1 (TCP 443, ap-northeast-2c): reachable_by_config -> blocked",
+      "before": "reachable_by_config",
+      "after": "blocked",
+      "impact": [
+        "arn:aws:ec2:ap-northeast-2:123456789012:instance/i-web1"
+      ],
+      "volatile": false
+    },
+    {
+      "id": "change:e8d73400d48d6268",
+      "classification": "exposure_change",
+      "subject": "path:internet_inbound:581da6009788a852",
+      "node_type": null,
+      "summary": "path to web2 (TCP 443, ap-northeast-2a): reachable_by_config -> blocked",
+      "before": "reachable_by_config",
+      "after": "blocked",
+      "impact": [
+        "arn:aws:ec2:ap-northeast-2:123456789012:instance/i-web2"
+      ],
+      "volatile": false
+    },
+    {
+      "id": "change:cabb6126f62c9319",
+      "classification": "exposure_change",
+      "subject": "path:internet_inbound:adf08ece353a4e79",
+      "node_type": null,
+      "summary": "path to web-alb (TCP 443, ap-northeast-2a): reachable_by_config -> blocked",
+      "before": "reachable_by_config",
+      "after": "blocked",
+      "impact": [
+        "arn:aws:elasticloadbalancing:ap-northeast-2:123456789012:loadbalancer/app/web-alb/1"
+      ],
+      "volatile": false
+    },
+    {
+      "id": "change:b593ec50cf73da45",
+      "classification": "exposure_change",
+      "subject": "path:internet_inbound:c2454e2965a70f47",
+      "node_type": null,
+      "summary": "path to web-alb (TCP 443, ap-northeast-2c): reachable_by_config -> blocked",
+      "before": "reachable_by_config",
+      "after": "blocked",
+      "impact": [
+        "arn:aws:elasticloadbalancing:ap-northeast-2:123456789012:loadbalancer/app/web-alb/1"
+      ],
+      "volatile": false
+    },
+    {
+      "id": "change:f03d855640380113",
+      "classification": "exposure_change",
+      "subject": "path:internet_inbound:e0361d74e2b8eff7",
+      "node_type": null,
+      "summary": "path to web1 (TCP 443, ap-northeast-2a): reachable_by_config -> blocked",
+      "before": "reachable_by_config",
+      "after": "blocked",
+      "impact": [
+        "arn:aws:ec2:ap-northeast-2:123456789012:instance/i-web1"
+      ],
+      "volatile": false
+    },
+    {
+      "id": "change:49d204e637d0be4a",
+      "classification": "resource_added",
+      "subject": "arn:aws:ec2:ap-northeast-2:123456789012:instance/i-web3",
+      "node_type": "ec2_instance",
+      "summary": "ec2 instance web3 added",
+      "before": null,
+      "after": {
+        "account_id": "123456789012",
+        "console_url": null,
+        "containment": {
+          "certainty": "confirmed",
+          "evidence": [
+            {
+              "collected_at": "2026-11-18T09:00:00Z",
+              "field_path": "Reservations[].Instances[].NetworkInterfaces[].SubnetId",
+              "operation": "ec2:DescribeInstances",
+              "premises": [],
+              "region": "ap-northeast-2",
+              "rule_id": null,
+              "type": "api_field"
+            }
+          ],
+          "parent": "arn:aws:ec2:ap-northeast-2:123456789012:subnet/subnet-pria"
+        },
+        "id": "arn:aws:ec2:ap-northeast-2:123456789012:instance/i-web3",
+        "name": "web3",
+        "out_of_scope": false,
+        "properties": {
+          "eni_ids": [
+            "eni-web3"
+          ],
+          "iam_instance_profile_arn": null,
+          "instance_type": "t3.small",
+          "primary_eni_id": "eni-web3",
+          "state": "running"
+        },
+        "region": "ap-northeast-2",
+        "source_operations": [
+          "ec2:DescribeInstances"
+        ],
+        "tags": {
+          "Name": "web3"
+        },
+        "type": "ec2_instance"
+      },
+      "impact": [],
+      "volatile": false
+    },
+    {
+      "id": "change:c6097f6edb4ce92d",
+      "classification": "resource_added",
+      "subject": "arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web3",
+      "node_type": "eni",
+      "summary": "eni eni-web3 added",
+      "before": null,
+      "after": {
+        "account_id": "123456789012",
+        "console_url": null,
+        "containment": {
+          "certainty": "confirmed",
+          "evidence": [
+            {
+              "collected_at": "2026-11-18T09:00:00Z",
+              "field_path": "NetworkInterfaces[].SubnetId",
+              "operation": "ec2:DescribeNetworkInterfaces",
+              "premises": [],
+              "region": "ap-northeast-2",
+              "rule_id": null,
+              "type": "api_field"
+            }
+          ],
+          "parent": "arn:aws:ec2:ap-northeast-2:123456789012:subnet/subnet-pria"
+        },
+        "id": "arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web3",
+        "name": "eni-web3",
+        "out_of_scope": false,
+        "properties": {
+          "attachment": {
+            "device_index": 0,
+            "instance_id": "i-web3",
+            "network_card_index": 0
+          },
+          "interface_type": "interface",
+          "ipv4_prefixes": [],
+          "ipv6_addresses": [],
+          "ipv6_prefixes": [],
+          "private_ipv4s": [
+            "10.20.10.30"
+          ],
+          "public_ipv4": null,
+          "requester_managed": false,
+          "security_group_ids": [
+            "sg-web"
+          ],
+          "source_dest_check": true,
+          "subnet_id": "subnet-pria"
+        },
+        "region": "ap-northeast-2",
+        "source_operations": [
+          "ec2:DescribeNetworkInterfaces"
+        ],
+        "tags": {},
+        "type": "eni"
+      },
+      "impact": [],
+      "volatile": false
+    },
+    {
+      "id": "change:77809e18e24ebf1e",
+      "classification": "resource_removed",
+      "subject": "arn:aws:lambda:ap-northeast-2:123456789012:function:thumbnailer",
+      "node_type": "lambda_function",
+      "summary": "lambda function thumbnailer removed",
+      "before": {
+        "account_id": "123456789012",
+        "console_url": null,
+        "containment": {
+          "certainty": "confirmed",
+          "evidence": [
+            {
+              "collected_at": "2026-11-18T09:00:00Z",
+              "field_path": "Functions[].VpcConfig.VpcId",
+              "operation": "lambda:ListFunctions",
+              "premises": [],
+              "region": "ap-northeast-2",
+              "rule_id": null,
+              "type": "api_field"
+            }
+          ],
+          "parent": "synthetic:aws_managed_network:ap-northeast-2"
+        },
+        "id": "arn:aws:lambda:ap-northeast-2:123456789012:function:thumbnailer",
+        "name": "thumbnailer",
+        "out_of_scope": false,
+        "properties": {
+          "env_var_count": 2,
+          "ipv6_allowed_for_dual_stack": false,
+          "role_arn": "arn:aws:iam::123456789012:role/thumbnailer",
+          "runtime": "python3.12",
+          "vpc_security_group_ids": [],
+          "vpc_subnet_ids": []
+        },
+        "region": "ap-northeast-2",
+        "source_operations": [
+          "lambda:ListFunctions",
+          "lambda:ListTags"
+        ],
+        "tags": {},
+        "type": "lambda_function"
+      },
+      "after": null,
+      "impact": [],
+      "volatile": false
+    },
+    {
+      "id": "change:0328abcb684ab7b3",
+      "classification": "attachment_changed",
+      "subject": "rel:network_attachment:eni_attached_to:arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web3:arn:aws:ec2:ap-northeast-2:123456789012:instance/i-web3",
+      "node_type": null,
+      "summary": "eni attached to eni-web3 -> web3 added",
+      "before": null,
+      "after": {
+        "category": "network_attachment",
+        "certainty": "confirmed",
+        "evidence": [
+          {
+            "collected_at": "2026-11-18T09:00:00Z",
+            "field_path": "NetworkInterfaces[].Attachment.InstanceId",
+            "operation": "ec2:DescribeNetworkInterfaces",
+            "premises": [],
+            "region": "ap-northeast-2",
+            "rule_id": null,
+            "type": "api_field"
+          }
+        ],
+        "id": "rel:network_attachment:eni_attached_to:arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web3:arn:aws:ec2:ap-northeast-2:123456789012:instance/i-web3",
+        "kind": "eni_attached_to",
+        "properties": {
+          "device_index": 0,
+          "network_card_index": 0
+        },
+        "source": "arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web3",
+        "target": "arn:aws:ec2:ap-northeast-2:123456789012:instance/i-web3"
+      },
+      "impact": [
+        "arn:aws:ec2:ap-northeast-2:123456789012:instance/i-web3",
+        "arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web3"
+      ],
+      "volatile": false
+    },
+    {
+      "id": "change:8360c9ddc1d56ae8",
+      "classification": "attachment_changed",
+      "subject": "rel:network_attachment:eni_in_subnet:arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web3:arn:aws:ec2:ap-northeast-2:123456789012:subnet/subnet-pria",
+      "node_type": null,
+      "summary": "eni in subnet eni-web3 -> private-a added",
+      "before": null,
+      "after": {
+        "category": "network_attachment",
+        "certainty": "confirmed",
+        "evidence": [
+          {
+            "collected_at": "2026-11-18T09:00:00Z",
+            "field_path": "NetworkInterfaces[].SubnetId",
+            "operation": "ec2:DescribeNetworkInterfaces",
+            "premises": [],
+            "region": "ap-northeast-2",
+            "rule_id": null,
+            "type": "api_field"
+          }
+        ],
+        "id": "rel:network_attachment:eni_in_subnet:arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web3:arn:aws:ec2:ap-northeast-2:123456789012:subnet/subnet-pria",
+        "kind": "eni_in_subnet",
+        "properties": {},
+        "source": "arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web3",
+        "target": "arn:aws:ec2:ap-northeast-2:123456789012:subnet/subnet-pria"
+      },
+      "impact": [
+        "arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web3",
+        "arn:aws:ec2:ap-northeast-2:123456789012:subnet/subnet-pria"
+      ],
+      "volatile": false
+    },
+    {
+      "id": "change:765b82b35378b4ab",
+      "classification": "attachment_changed",
+      "subject": "rel:network_attachment:uses_security_group:arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web3:arn:aws:ec2:ap-northeast-2:123456789012:security-group/sg-web",
+      "node_type": null,
+      "summary": "uses security group eni-web3 -> web-sg added",
+      "before": null,
+      "after": {
+        "category": "network_attachment",
+        "certainty": "confirmed",
+        "evidence": [
+          {
+            "collected_at": "2026-11-18T09:00:00Z",
+            "field_path": "NetworkInterfaces[].Groups[].GroupId",
+            "operation": "ec2:DescribeNetworkInterfaces",
+            "premises": [],
+            "region": "ap-northeast-2",
+            "rule_id": null,
+            "type": "api_field"
+          }
+        ],
+        "id": "rel:network_attachment:uses_security_group:arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web3:arn:aws:ec2:ap-northeast-2:123456789012:security-group/sg-web",
+        "kind": "uses_security_group",
+        "properties": {},
+        "source": "arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web3",
+        "target": "arn:aws:ec2:ap-northeast-2:123456789012:security-group/sg-web"
+      },
+      "impact": [
+        "arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web3",
+        "arn:aws:ec2:ap-northeast-2:123456789012:security-group/sg-web"
+      ],
+      "volatile": false
+    },
+    {
+      "id": "change:b37fce99c9959247",
+      "classification": "traffic_changed",
+      "subject": "rel:traffic:route:arn:aws:ec2:ap-northeast-2:123456789012:route-table/rtb-pub:arn:aws:ec2:ap-northeast-2:123456789012:internet-gateway/igw-01:ipv4:0.0.0.0/0",
+      "node_type": null,
+      "summary": "route public-rt -> prod-igw removed",
+      "before": {
+        "category": "traffic",
+        "certainty": "confirmed",
+        "evidence": [
+          {
+            "collected_at": "2026-11-18T09:00:00Z",
+            "field_path": "RouteTables[].Routes[].GatewayId",
+            "operation": "ec2:DescribeRouteTables",
+            "premises": [],
+            "region": "ap-northeast-2",
+            "rule_id": null,
+            "type": "api_field"
+          }
+        ],
+        "id": "rel:traffic:route:arn:aws:ec2:ap-northeast-2:123456789012:route-table/rtb-pub:arn:aws:ec2:ap-northeast-2:123456789012:internet-gateway/igw-01:ipv4:0.0.0.0/0",
+        "kind": "route",
+        "properties": {
+          "state": "active"
+        },
+        "source": "arn:aws:ec2:ap-northeast-2:123456789012:route-table/rtb-pub",
+        "target": "arn:aws:ec2:ap-northeast-2:123456789012:internet-gateway/igw-01"
+      },
+      "after": null,
+      "impact": [],
+      "volatile": false
+    },
+    {
+      "id": "change:33617d2c4303d539",
+      "classification": "rule_changed",
+      "subject": "arn:aws:ec2:ap-northeast-2:123456789012:route-table/rtb-pub",
+      "node_type": "route_table",
+      "summary": "public-rt routes: 0 added, 1 removed",
+      "before": [
+        {
+          "destination": "0.0.0.0/0",
+          "family": "ipv4",
+          "state": "active",
+          "target_id": "igw-01",
+          "target_type": "internet_gateway",
+          "via_instance_id": null
+        }
+      ],
+      "after": [],
+      "impact": [
+        "arn:aws:ec2:ap-northeast-2:123456789012:natgateway/nat-01",
+        "arn:aws:ec2:ap-northeast-2:123456789012:subnet/subnet-puba",
+        "arn:aws:ec2:ap-northeast-2:123456789012:subnet/subnet-pubc"
+      ],
+      "volatile": false
+    },
+    {
+      "id": "change:249609a7f2764bde",
+      "classification": "property_changed",
+      "subject": "arn:aws:ec2:ap-northeast-2:123456789012:subnet/subnet-puba",
+      "node_type": "subnet",
+      "summary": "public-a: routing_summary changed",
+      "before": {
+        "routing_summary": {
+          "classification": {
+            "ipv4": "public_route",
+            "ipv6": "no_ipv6"
+          },
+          "has_more_specific_routes_to_appliances": false,
+          "ipv4_default": {
+            "state": "active",
+            "target_id": "igw-01",
+            "target_type": "internet_gateway"
+          },
+          "ipv6_default": null
+        }
+      },
+      "after": {
+        "routing_summary": {
+          "classification": {
+            "ipv4": "private",
+            "ipv6": "no_ipv6"
+          },
+          "has_more_specific_routes_to_appliances": false,
+          "ipv4_default": null,
+          "ipv6_default": null
+        }
+      },
+      "impact": [],
+      "volatile": false
+    },
+    {
+      "id": "change:b705e55f4dcec04e",
+      "classification": "property_changed",
+      "subject": "arn:aws:ec2:ap-northeast-2:123456789012:subnet/subnet-pubc",
+      "node_type": "subnet",
+      "summary": "public-c: routing_summary changed",
+      "before": {
+        "routing_summary": {
+          "classification": {
+            "ipv4": "public_route",
+            "ipv6": "no_ipv6"
+          },
+          "has_more_specific_routes_to_appliances": false,
+          "ipv4_default": {
+            "state": "active",
+            "target_id": "igw-01",
+            "target_type": "internet_gateway"
+          },
+          "ipv6_default": null
+        }
+      },
+      "after": {
+        "routing_summary": {
+          "classification": {
+            "ipv4": "private",
+            "ipv6": "no_ipv6"
+          },
+          "has_more_specific_routes_to_appliances": false,
+          "ipv4_default": null,
+          "ipv6_default": null
+        }
+      },
+      "impact": [],
+      "volatile": false
+    }
+  ],
+  "volatile_changes": [],
+  "replacement_candidates": []
+}

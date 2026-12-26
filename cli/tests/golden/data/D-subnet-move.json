@@ -1,0 +1,134 @@
+{
+  "diff_version": "1.0",
+  "old": {
+    "account_id": "123456789012",
+    "generated_at": "2026-11-18T09:00:00Z",
+    "schema_version": "2.0",
+    "redaction_level": "none",
+    "salt_fingerprint": null,
+    "node_count": 15,
+    "relationship_count": 10
+  },
+  "new": {
+    "account_id": "123456789012",
+    "generated_at": "2026-11-18T09:00:00Z",
+    "schema_version": "2.0",
+    "redaction_level": "none",
+    "salt_fingerprint": null,
+    "node_count": 15,
+    "relationship_count": 10
+  },
+  "changes": [
+    {
+      "id": "change:914fe1a72fdf4f93",
+      "classification": "containment_changed",
+      "subject": "arn:aws:ec2:ap-northeast-2:123456789012:instance/i-web",
+      "node_type": "ec2_instance",
+      "summary": "web moved from subnet-a to subnet-b",
+      "before": "arn:aws:ec2:ap-northeast-2:123456789012:subnet/subnet-a",
+      "after": "arn:aws:ec2:ap-northeast-2:123456789012:subnet/subnet-b",
+      "impact": [],
+      "volatile": false
+    },
+    {
+      "id": "change:737b9267c1b98a0c",
+      "classification": "containment_changed",
+      "subject": "arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web",
+      "node_type": "eni",
+      "summary": "eni-web moved from subnet-a to subnet-b",
+      "before": "arn:aws:ec2:ap-northeast-2:123456789012:subnet/subnet-a",
+      "after": "arn:aws:ec2:ap-northeast-2:123456789012:subnet/subnet-b",
+      "impact": [],
+      "volatile": false
+    },
+    {
+      "id": "change:4ab9e1b83e8835c8",
+      "classification": "attachment_changed",
+      "subject": "rel:network_attachment:eni_in_subnet:arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web:arn:aws:ec2:ap-northeast-2:123456789012:subnet/subnet-a",
+      "node_type": null,
+      "summary": "eni in subnet eni-web -> subnet-a removed",
+      "before": {
+        "id": "rel:network_attachment:eni_in_subnet:arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web:arn:aws:ec2:ap-northeast-2:123456789012:subnet/subnet-a",
+        "category": "network_attachment",
+        "kind": "eni_in_subnet",
+        "source": "arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web",
+        "target": "arn:aws:ec2:ap-northeast-2:123456789012:subnet/subnet-a",
+        "certainty": "confirmed",
+        "evidence": [
+          {
+            "type": "api_field",
+            "operation": "ec2:DescribeNetworkInterfaces",
+            "field_path": "NetworkInterfaces[].SubnetId",
+            "region": "ap-northeast-2",
+            "collected_at": "2026-11-18T09:00:00Z",
+            "rule_id": null,
+            "premises": []
+          }
+        ],
+        "properties": {}
+      },
+      "after": null,
+      "impact": [
+        "arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web",
+        "arn:aws:ec2:ap-northeast-2:123456789012:subnet/subnet-a"
+      ],
+      "volatile": false
+    },
+    {
+      "id": "change:efb3b2d6aed6bc18",
+      "classification": "attachment_changed",
+      "subject": "rel:network_attachment:eni_in_subnet:arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web:arn:aws:ec2:ap-northeast-2:123456789012:subnet/subnet-b",
+      "node_type": null,
+      "summary": "eni in subnet eni-web -> subnet-b added",
+      "before": null,
+      "after": {
+        "id": "rel:network_attachment:eni_in_subnet:arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web:arn:aws:ec2:ap-northeast-2:123456789012:subnet/subnet-b",
+        "category": "network_attachment",
+        "kind": "eni_in_subnet",
+        "source": "arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web",
+        "target": "arn:aws:ec2:ap-northeast-2:123456789012:subnet/subnet-b",
+        "certainty": "confirmed",
+        "evidence": [
+          {
+            "type": "api_field",
+            "operation": "ec2:DescribeNetworkInterfaces",
+            "field_path": "NetworkInterfaces[].SubnetId",
+            "region": "ap-northeast-2",
+            "collected_at": "2026-11-18T09:00:00Z",
+            "rule_id": null,
+            "premises": []
+          }
+        ],
+        "properties": {}
+      },
+      "impact": [
+        "arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web",
+        "arn:aws:ec2:ap-northeast-2:123456789012:subnet/subnet-b"
+      ],
+      "volatile": false
+    },
+    {
+      "id": "change:deae48c24139c3d6",
+      "classification": "property_changed",
+      "subject": "arn:aws:ec2:ap-northeast-2:123456789012:network-interface/eni-web",
+      "node_type": "eni",
+      "summary": "eni-web: private_ipv4s, subnet_id changed",
+      "before": {
+        "private_ipv4s": [
+          "10.0.1.10"
+        ],
+        "subnet_id": "subnet-a"
+      },
+      "after": {
+        "private_ipv4s": [
+          "10.0.2.10"
+        ],
+        "subnet_id": "subnet-b"
+      },
+      "impact": [],
+      "volatile": false
+    }
+  ],
+  "volatile_changes": [],
+  "replacement_candidates": []
+}

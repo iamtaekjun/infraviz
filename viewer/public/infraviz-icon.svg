@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- infraviz: a network boundary with resources inside and a path entering from the internet -->
+  <rect width="32" height="32" rx="7" fill="#1d2733"/>
+  <rect x="9.5" y="6.5" width="17" height="19" rx="2.5" fill="none" stroke="#e3e8ed" stroke-width="1.6"/>
+  <path d="M2.5 16h9" stroke="#4fbcc6" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M9.6 13.2 12.4 16l-2.8 2.8" fill="none" stroke="#4fbcc6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="15" y="9.5" width="7.5" height="5" rx="1.2" fill="#3987e5"/>
+  <rect x="15" y="17.5" width="3.4" height="5" rx="1" fill="#eb6834"/>
+  <rect x="19.6" y="17.5" width="3.4" height="5" rx="1" fill="#1baf7a"/>
+</svg>

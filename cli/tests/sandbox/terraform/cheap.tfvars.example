@@ -1,0 +1,5 @@
+# Cheapest run: VPC, gateways, one instance, S3 and the IAM role only.
+# Skips T02 (NAT), T08/T09 (ALB) and T13 (RDS); the sandbox tests skip them too.
+enable_nat = false
+enable_alb = false
+enable_rds = false

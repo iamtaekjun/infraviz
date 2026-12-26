@@ -1,0 +1,180 @@
+{
+  "$defs": {
+    "Change": {
+      "properties": {
+        "after": {
+          "default": null
+        },
+        "before": {
+          "default": null
+        },
+        "classification": {
+          "$ref": "#/$defs/ChangeClass"
+        },
+        "id": {
+          "type": "string"
+        },
+        "impact": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "node_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "subject": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "volatile": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "classification",
+        "subject",
+        "summary"
+      ],
+      "title": "Change",
+      "type": "object"
+    },
+    "ChangeClass": {
+      "description": "Priority order of SPEC §8.8 (exposure changes first).",
+      "enum": [
+        "exposure_change",
+        "resource_added",
+        "resource_removed",
+        "containment_changed",
+        "attachment_changed",
+        "traffic_changed",
+        "rule_changed",
+        "property_changed"
+      ],
+      "title": "ChangeClass",
+      "type": "string"
+    },
+    "ReplacementCandidate": {
+      "description": "Removed + added resources that look like a replacement. Display grouping only.",
+      "properties": {
+        "added": {
+          "type": "string"
+        },
+        "heuristic": {
+          "default": true,
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "node_type": {
+          "type": "string"
+        },
+        "removed": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "removed",
+        "added",
+        "node_type",
+        "name"
+      ],
+      "title": "ReplacementCandidate",
+      "type": "object"
+    },
+    "SnapshotRef": {
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "generated_at": {
+          "type": "string"
+        },
+        "node_count": {
+          "type": "integer"
+        },
+        "redaction_level": {
+          "type": "string"
+        },
+        "relationship_count": {
+          "type": "integer"
+        },
+        "salt_fingerprint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "schema_version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "account_id",
+        "generated_at",
+        "schema_version",
+        "redaction_level",
+        "salt_fingerprint",
+        "node_count",
+        "relationship_count"
+      ],
+      "title": "SnapshotRef",
+      "type": "object"
+    }
+  },
+  "$id": "https://infraviz.dev/schema/diff-1.0.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "changes": {
+      "items": {
+        "$ref": "#/$defs/Change"
+      },
+      "type": "array"
+    },
+    "diff_version": {
+      "default": "1.0",
+      "type": "string"
+    },
+    "new": {
+      "$ref": "#/$defs/SnapshotRef"
+    },
+    "old": {
+      "$ref": "#/$defs/SnapshotRef"
+    },
+    "replacement_candidates": {
+      "items": {
+        "$ref": "#/$defs/ReplacementCandidate"
+      },
+      "type": "array"
+    },
+    "volatile_changes": {
+      "items": {
+        "$ref": "#/$defs/Change"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "old",
+    "new"
+  ],
+  "title": "SnapshotDiff",
+  "type": "object"
+}
